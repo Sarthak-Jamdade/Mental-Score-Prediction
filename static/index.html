@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Health Signal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="bar">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>Signal</div>
+    <ol class="dots" aria-label="Progress">
+      <li class="dot" data-i="0">Profile</li>
+      <li class="dot" data-i="1">Habits</li>
+      <li class="dot" data-i="2">Lifestyle</li>
+    </ol>
+  </header>
+
+  <section class="hero">
+    <p class="hero-chip"><span></span>Student wellness · AI powered</p>
+    <h1 class="mega">How are you,<br><em>really?</em></h1>
+    <p class="hero-sub">Answer 3 quick steps. Our model reads your sleep, screen time and stress, and gives you a signal
+      from 0 to 10.</p>
+  </section>
+
+  <main class="layout">
+
+    <section class="card" aria-labelledby="hero-title">
+      <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+
+      <form id="predict-form" novalidate>
+
+        <div class="step" data-step="0">
+          <h2 class="step-title" id="hero-title">Let's start with <b>you</b>.</h2>
+          <p class="step-sub">Three quick steps. We turn your daily rhythm into a 0–10 wellbeing score. It is not a
+            diagnosis.</p>
+          <div class="grid g3">
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" min="10" max="100" step="1" required placeholder="21" />
+              <span class="error-msg"></span>
+            </div>
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="" disabled selected hidden>Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <span class="error-msg"></span>
+            </div>
+            <div class="field">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="country" list="country-list" required placeholder="India"
+                autocomplete="off" />
+              <datalist id="country-list">
+                <option value="India"></option>
+                <option value="USA"></option>
+                <option value="Canada"></option>
+                <option value="Australia"></option>
+                <option value="UK"></option>
+                <option value="Germany"></option>
+                <option value="Mexico"></option>
+                <option value="Turkey"></option>
+                <option value="France"></option>
+              </datalist>
+              <span class="error-msg"></span>
+            </div>
+            <div class="field span">
+              <label for="academic_level">Academic level</label>
+              <select id="academic_level" name="academic_level" required>
+                <option value="" disabled selected hidden>Select</option>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Graduate">Graduate</option>
+              </select>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" data-step="1" hidden>
+          <h2 class="step-title">How do you use your <b>phone</b>?</h2>
+          <p class="step-sub">Be honest. Your screen-time settings can help you with the numbers.</p>
+          <div class="grid g2">
+            <div class="field">
+              <label for="most_used_platform">Most-used platform</label>
+              <select id="most_used_platform" name="most_used_platform" required>
+                <option value="" disabled selected hidden>Select</option>
+                <option>Facebook</option>
+                <option>Instagram</option>
+                <option>Snapchat</option>
+                <option>Twitter</option>
+                <option>YouTube</option>
+                <option>TikTok</option>
+                <option>LinkedIn</option>
+                <option>LINE</option>
+                <option>KakaoTalk</option>
+                <option>VKontakte</option>
+                <option>WhatsApp</option>
+                <option>WeChat</option>
+              </select>
+              <span class="error-msg"></span>
+            </div>
+            <div class="field">
+              <label for="purpose_of_use">Main reason</label>
+              <select id="purpose_of_use" name="purpose_of_use" required>
+                <option value="" disabled selected hidden>Select</option>
+                <option>Networking</option>
+                <option>Education</option>
+                <option>Entertainment</option>
+                <option>News</option>
+              </select>
+              <span class="error-msg"></span>
+            </div>
+            <div class="field">
+              <label for="avg_daily_usage_hours">Daily screen time</label>
+              <div class="unit-input">
+                <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1"
+                  required placeholder="0.0" />
+                <span class="unit">hrs</span>
+              </div>
+              <span class="error-msg"></span>
+            </div>
+            <div class="field">
+              <label for="daily_unlocks">Phone unlocks per day</label>
+              <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" required placeholder="60" />
+              <span class="error-msg"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" data-step="2" hidden>
+          <h2 class="step-title">What does a normal <b>day</b> look like?</h2>
+          <p class="step-sub">Last step. Then we read your signal.</p>
+          <div class="grid g3">
+            <div class="field">
+              <label for="study_hours">Study</label>
+              <div class="unit-input">
+                <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" required
+                  placeholder="0.0" />
+                <span class="unit">hrs</span>
+              </div>
+              <span class="error-msg"></span>
+            </div>
+            <div class="field">
+              <label for="physical_activity_hours">Exercise</label>
+              <div class="unit-input">
+                <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24"
+                  step="0.1" required placeholder="0.0" />
+                <span class="unit">hrs</span>
+              </div>
+              <span class="error-msg"></span>
+            </div>
+            <div class="field">
+              <label for="sleep_hours_per_night">Sleep</label>
+              <div class="unit-input">
+                <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1"
+                  required placeholder="0.0" />
+                <span class="unit">hrs</span>
+              </div>
+              <span class="error-msg"></span>
+            </div>
+            <div class="field span">
+              <label>How stressed do you feel?</label>
+              <div class="chips" id="stress_level_group">
+                <button type="button" class="chip" data-value="Low">Low</button>
+                <button type="button" class="chip" data-value="Medium">Medium</button>
+                <button type="button" class="chip" data-value="High">High</button>
+                <button type="button" class="chip" data-value="Very High">Very high</button>
+              </div>
+              <input type="hidden" id="stress_level" name="stress_level" required />
+              <span class="error-msg"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn ghost" id="back-btn" hidden>Back</button>
+          <button type="button" class="btn primary" id="next-btn">Next</button>
+          <button type="submit" class="btn primary go" id="submit-btn" hidden>
+            <span class="btn-label">Read my signal</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="result" aria-live="polite">
+      <div class="state" id="state-idle">
+        <div class="ring ring-idle"><span>?</span></div>
+        <p class="r-title">Your score lands here</p>
+        <p class="r-copy">Finish the three steps to see your 0–10 signal.</p>
+      </div>
+
+      <div class="state" id="state-loading" hidden>
+        <div class="bounce"><i></i><i></i><i></i></div>
+        <p class="r-title">Reading your signal</p>
+        <p class="r-copy">Running your habits through the model.</p>
+      </div>
+
+      <div class="state" id="state-result" hidden>
+        <div class="ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-track" cx="100" cy="100" r="80" />
+            <circle class="ring-fill" id="ring-fill" cx="100" cy="100" r="80" />
+          </svg>
+          <div class="score"><span id="score-number">0.0</span><small>/10</small></div>
+        </div>
+        <p class="r-title" id="score-band">—</p>
+        <p class="r-copy" id="score-context"></p>
+        <button type="button" class="btn ghost" id="reset-btn">Run another read</button>
+      </div>
+
+      <div class="state" id="state-error" hidden>
+        <div class="bang" aria-hidden="true">!</div>
+        <p class="r-title" id="error-label"></p>
+        <p class="r-copy" id="error-copy"></p>
+        <button type="button" class="btn ghost" id="error-retry-btn">Try again</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="foot">
+    <p>For information only, not a clinical assessment. If you are struggling, please talk to someone you trust.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
