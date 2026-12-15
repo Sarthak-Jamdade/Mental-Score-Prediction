@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const API_BASE = "http://127.0.0.1:8000";
+  const API_BASE = "https://mental-score-prediction-4e3i.onrender.com";
   const RING = 503;
 
   const $ = (id) => document.getElementById(id);
